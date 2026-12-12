@@ -1,0 +1,685 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OnboardHQ | Client Onboarding</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Inter, Arial, sans-serif;
+    }
+
+    body {
+      background: #f5f7fb;
+      color: #172033;
+    }
+
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid #e8ebf2;
+      padding: 20px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: 800;
+      color: #5546e8;
+    }
+
+    .header-right {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 11px 17px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      opacity: 0.88;
+      transform: translateY(-1px);
+    }
+
+    .primary {
+      background: #5546e8;
+      color: white;
+    }
+
+    .secondary {
+      background: #eeecff;
+      color: #5546e8;
+    }
+
+    .container {
+      max-width: 1150px;
+      margin: 40px auto;
+      padding: 0 22px;
+    }
+
+    .welcome {
+      margin-bottom: 30px;
+    }
+
+    .welcome h1 {
+      font-size: 30px;
+      margin-bottom: 9px;
+    }
+
+    .welcome p {
+      color: #778096;
+      line-height: 1.6;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 35px;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 22px;
+      border-radius: 13px;
+      border: 1px solid #e9ecf3;
+    }
+
+    .stat-card p {
+      color: #7b8498;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .stat-card h2 {
+      font-size: 28px;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .section-heading h2 {
+      font-size: 21px;
+    }
+
+    #clientList {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .client-card {
+      background: white;
+      border: 1px solid #e9ecf3;
+      border-radius: 13px;
+      padding: 22px;
+    }
+
+    .client-card h3 {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .company {
+      color: #7b8498;
+      font-size: 14px;
+      margin-bottom: 17px;
+    }
+
+    .deadline {
+      background: #f4f3ff;
+      color: #5546e8;
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      margin-bottom: 17px;
+    }
+
+    .task-heading {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 8px 0 12px;
+    }
+
+    .task {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 0;
+      border-bottom: 1px solid #f0f1f5;
+      font-size: 13px;
+    }
+
+    .task input {
+      accent-color: #5546e8;
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .task.completed span {
+      text-decoration: line-through;
+      color: #9ba2b1;
+    }
+
+    .add-task {
+      display: flex;
+      gap: 8px;
+      margin-top: 15px;
+    }
+
+    .add-task input {
+      min-width: 0;
+      flex: 1;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #dfe3ec;
+      border-radius: 8px;
+      outline: none;
+      font-size: 14px;
+    }
+
+    input:focus {
+      border-color: #5546e8;
+    }
+
+    .empty {
+      background: white;
+      border: 1px dashed #cdd2df;
+      border-radius: 13px;
+      padding: 45px 20px;
+      text-align: center;
+      color: #7b8498;
+      grid-column: 1 / -1;
+      line-height: 1.7;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 20, 40, 0.48);
+      z-index: 10;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 28px;
+      border-radius: 15px;
+      width: 100%;
+      max-width: 440px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-content h2 {
+      margin-bottom: 10px;
+    }
+
+    .modal-content p {
+      color: #778096;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 17px;
+    }
+
+    .form-group {
+      margin: 15px 0;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 7px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .modal-actions button {
+      flex: 1;
+    }
+
+    .notice {
+      background: #fff8e8;
+      border: 1px solid #f4e4b8;
+      color: #785b16;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      margin: 15px 0;
+    }
+
+    .url {
+      background: #f4f5f9;
+      padding: 12px;
+      border-radius: 7px;
+      font-size: 13px;
+      overflow-wrap: anywhere;
+      margin-bottom: 12px;
+    }
+
+    #message {
+      margin: 15px 0;
+      font-size: 13px;
+      color: #d04444;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #9299a9;
+      font-size: 12px;
+    }
+
+    @media (max-width: 650px) {
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .welcome h1 {
+        font-size: 25px;
+      }
+
+      header {
+        padding: 17px 5%;
+      }
+
+      .container {
+        margin-top: 28px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">OnboardHQ</div>
+
+    <div class="header-right">
+      <button class="secondary" onclick="openClaudeModal()">
+        Connect Claude
+      </button>
+
+      <button class="primary" onclick="openClientModal()">
+        + New Client
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="welcome">
+      <h1>Client Onboarding Dashboard</h1>
+      <p>
+        Manage your clients, organize onboarding tasks, and keep every
+        project moving forward from one workspace.
+      </p>
+    </section>
+
+    <section class="stats">
+      <div class="stat-card">
+        <p>Total Clients</p>
+        <h2 id="totalClients">0</h2>
+      </div>
+
+      <div class="stat-card">
+        <p>Total Tasks</p>
+        <h2 id="totalTasks">0</h2>
+      </div>
+
+      <div class="stat-card">
+        <p>Completed Tasks</p>
+        <h2 id="completedTasks">0</h2>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <h2>Client Workspaces</h2>
+        <button class="primary" onclick="openClientModal()">
+          + Create Workspace
+        </button>
+      </div>
+
+      <div id="message"></div>
+      <div id="clientList"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    OnboardHQ — Simple, organized client onboarding.
+  </footer>
+
+  <!-- Create Client Modal -->
+  <div class="modal" id="clientModal">
+    <div class="modal-content">
+      <h2>Create Client Workspace</h2>
+      <p>Add a new client and set up their onboarding workspace.</p>
+
+      <form id="clientForm">
+        <div class="form-group">
+          <label for="clientName">Client Name</label>
+          <input id="clientName" required placeholder="e.g. Rahul Sharma">
+        </div>
+
+        <div class="form-group">
+          <label for="companyName">Company Name</label>
+          <input id="companyName" required placeholder="e.g. ABC Technologies">
+        </div>
+
+        <div class="form-group">
+          <label for="deadline">Onboarding Deadline</label>
+          <input id="deadline" type="date">
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="secondary" onclick="closeClientModal()">
+            Cancel
+          </button>
+          <button type="submit" class="primary">
+            Create Workspace
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Claude Connection Modal -->
+  <div class="modal" id="claudeModal">
+    <div class="modal-content">
+      <h2>Connect Claude</h2>
+
+      <p>
+        Claude can create and list client workspaces in OnboardHQ
+        through the Model Context Protocol (MCP).
+      </p>
+
+      <div class="notice">
+        This is your local MCP address. It works on your computer,
+        but Claude's hosted service cannot access localhost.
+        Deploy OnboardHQ before using a public connection.
+      </div>
+
+      <label style="font-size:13px;font-weight:600;">
+        Local MCP endpoint
+      </label>
+
+      <div class="url" id="mcpUrl">http://localhost:3001/mcp</div>
+
+      <button class="secondary" onclick="copyMcpUrl()">
+        Copy MCP Address
+      </button>
+
+      <div class="modal-actions">
+        <button class="primary" onclick="closeClaudeModal()">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API = "/api/clients";
+
+    function showMessage(message, isError = true) {
+      const element = document.getElementById("message");
+      element.textContent = message;
+      element.style.color = isError ? "#d04444" : "#218653";
+    }
+
+    function openClientModal() {
+      document.getElementById("clientModal").style.display = "flex";
+    }
+
+    function closeClientModal() {
+      document.getElementById("clientModal").style.display = "none";
+    }
+
+    function openClaudeModal() {
+      document.getElementById("claudeModal").style.display = "flex";
+    }
+
+    function closeClaudeModal() {
+      document.getElementById("claudeModal").style.display = "none";
+    }
+
+    async function copyMcpUrl() {
+      const url = document.getElementById("mcpUrl").textContent;
+
+      try {
+        await navigator.clipboard.writeText(url);
+        alert("MCP address copied.");
+      } catch {
+        alert("Copy this address: " + url);
+      }
+    }
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      })[character]);
+    }
+
+    async function loadClients() {
+      try {
+        const response = await fetch(API);
+
+        if (!response.ok) {
+          throw new Error("Could not load client workspaces.");
+        }
+
+        const clients = await response.json();
+        renderClients(clients);
+      } catch (error) {
+        showMessage(error.message);
+      }
+    }
+
+    function renderClients(clients) {
+      const container = document.getElementById("clientList");
+
+      let totalTasks = 0;
+      let completedTasks = 0;
+
+      clients.forEach(client => {
+        (client.tasks || []).forEach(task => {
+          totalTasks++;
+          if (task.completed) completedTasks++;
+        });
+      });
+
+      document.getElementById("totalClients").textContent = clients.length;
+      document.getElementById("totalTasks").textContent = totalTasks;
+      document.getElementById("completedTasks").textContent = completedTasks;
+
+      if (clients.length === 0) {
+        container.innerHTML = `
+          <div class="empty">
+            <h3>No client workspaces yet</h3>
+            <p>Create your first workspace to start organizing client onboarding.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = clients.map(client => {
+        const tasks = client.tasks || [];
+
+        return `
+          <div class="client-card">
+            <h3>${escapeHTML(client.name)}</h3>
+            <div class="company">${escapeHTML(client.company)}</div>
+
+            <div class="deadline">
+              Deadline: ${escapeHTML(client.deadline || "Not set")}
+            </div>
+
+            <div class="task-heading">
+              Onboarding Tasks (${tasks.filter(t => t.completed).length}/${tasks.length})
+            </div>
+
+            <div>
+              ${tasks.map(task => `
+                <label class="task ${task.completed ? "completed" : ""}">
+                  <input
+                    type="checkbox"
+                    ${task.completed ? "checked" : ""}
+                    onchange="toggleTask(${client.id}, ${task.id}, this.checked)"
+                  >
+                  <span>${escapeHTML(task.title)}</span>
+                </label>
+              `).join("")}
+            </div>
+
+            <form class="add-task" onsubmit="addTask(event, ${client.id})">
+              <input
+                type="text"
+                name="taskTitle"
+                placeholder="Add a new task..."
+                required
+              >
+              <button class="secondary" type="submit">Add</button>
+            </form>
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("clientForm").addEventListener("submit", async event => {
+      event.preventDefault();
+
+      const name = document.getElementById("clientName").value.trim();
+      const company = document.getElementById("companyName").value.trim();
+      const deadline = document.getElementById("deadline").value;
+
+      try {
+        const response = await fetch(API, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ name, company, deadline })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(result.error || "Could not create workspace.");
+        }
+
+        event.target.reset();
+        closeClientModal();
+        showMessage("Client workspace created successfully.", false);
+        await loadClients();
+
+      } catch (error) {
+        showMessage(error.message);
+      }
+    });
+
+    async function addTask(event, clientId) {
+      event.preventDefault();
+
+      const input = event.target.elements.taskTitle;
+      const title = input.value.trim();
+
+      if (!title) return;
+
+      try {
+        const response = await fetch(`${API}/${clientId}/tasks`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ title })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(result.error || "Could not add task.");
+        }
+
+        await loadClients();
+
+      } catch (error) {
+        showMessage(error.message);
+      }
+    }
+
+    async function toggleTask(clientId, taskId, completed) {
+      try {
+        const response = await fetch(
+          `${API}/${clientId}/tasks/${taskId}`,
+          {
+            method: "PATCH",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ completed })
+          }
+        );
+
+        if (!response.ok) {
+          throw new Error("Could not update task.");
+        }
+
+        await loadClients();
+
+      } catch (error) {
+        showMessage(error.message);
+        await loadClients();
+      }
+    }
+
+    window.addEventListener("click", event => {
+      if (event.target.id === "clientModal") closeClientModal();
+      if (event.target.id === "claudeModal") closeClaudeModal();
+    });
+
+    loadClients();
+  </script>
+
+</body>
+</html>
