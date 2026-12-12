@@ -274,9 +274,9 @@
     }
 
     .notice {
-      background: #fff8e8;
-      border: 1px solid #f4e4b8;
-      color: #785b16;
+      background: #eef8f2;
+      border: 1px solid #ccebd7;
+      color: #246b43;
       border-radius: 8px;
       padding: 12px;
       font-size: 13px;
@@ -432,16 +432,15 @@
       </p>
 
       <div class="notice">
-        This is your local MCP address. It works on your computer,
-        but Claude's hosted service cannot access localhost.
-        Deploy OnboardHQ before using a public connection.
+        OnboardHQ is deployed online. Use this public MCP endpoint
+        to connect a compatible remote MCP client to your workspace.
       </div>
 
       <label style="font-size:13px;font-weight:600;">
-        Local MCP endpoint
+        Public MCP endpoint
       </label>
 
-      <div class="url" id="mcpUrl">http://localhost:3001/mcp</div>
+      <div class="url" id="mcpUrl">https://onboardhq.onrender.com/mcp</div>
 
       <button class="secondary" onclick="copyMcpUrl()">
         Copy MCP Address
